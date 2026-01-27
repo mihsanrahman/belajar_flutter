@@ -6,6 +6,10 @@ class Styletext extends StatelessWidget {
 
   @override
   Widget build(Object context) {
-    return Text(text, style: TextStyle(color: Colors.white, fontSize: 20));
+    return Text(
+      text,
+      style: TextStyle(color: Colors.white, fontSize: 20),
+      textAlign: TextAlign.center,
+    );
   }
 }
