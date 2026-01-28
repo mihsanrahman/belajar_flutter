@@ -36,7 +36,6 @@ class _QuizState extends State<Quiz> {
 
     if (selectedAnswere.length == questions.length) {
       setState(() {
-        selectedAnswere = [];
         activeScreen = 'results-screen';
       });
     }

@@ -1,4 +1,5 @@
 import 'package:challenge1/data/questions.dart';
+import 'package:challenge1/questions_summary.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -22,15 +23,22 @@ class ResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SummaryData = getSummaryData();
+    final numTotalQuestions = questions.length;
+    final numCorrectQuestions = SummaryData.where((data) {
+      return data['user_answere'] == data['correct_answere'];
+    }).length;
+
+
     return SizedBox(
       width: double.infinity,
       child: Container(
         margin: EdgeInsets.all(40),
         child: Column(
           children: [
-            Text('Kamu menjawab X dari Y pertanyaan yang benar!'),
+            Text('Kamu menjawab $numCorrectQuestions dari $numTotalQuestions pertanyaan yang benar!'),
             const SizedBox(height: 20),
-            Text('Daftar jawaban dan pertanyaan'),
+            QuestionsSummary(SummaryData),
             const SizedBox(height: 20),
             TextButton(onPressed: () {}, child: Text('Ulangi Kuis!')),
           ],
